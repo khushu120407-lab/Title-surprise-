@@ -2,291 +2,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Year Letter</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy New Year 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
 :root {
---crimson: #8B1E24;
---beige: #E8DCCB;
---dark-beige: #D0C2AD;
---gold: #D4AF37;
+--crimson: #B91C1C;
+--ruby: #991B1B;
+--ivory: #FFFBEB;
+--gold: #FCD34D;
 }
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-background-color: var(--crimson);
-margin: 0;
-padding: 0;
-display: flex;
-justify-content: center;
-align-items: center;
 min-height: 100vh;
-font-family: 'Georgia', serif;
-overflow: hidden;
-position: relative;
+font-family: 'Outfit', sans-serif;
+color: var(--ivory);
+background: radial-gradient(circle at top, var(--crimson), var(--ruby) 70%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 24px 16px 96px;
+overflow-x: hidden;
 }
-
-/* Falling petals */
-.petal {
-position: absolute;
-background-color: #A6242B;
-border-radius: 15px 0 15px 0;
-animation: fall linear infinite;
-pointer-events: none;
+.card {
+width: 100%;
+max-width: 520px;
+background: rgba(255, 251, 235, 0.08);
+border: 1px solid rgba(252, 211, 77, 0.35);
+border-radius: 24px;
+padding: 32px 24px;
+backdrop-filter: blur(8px);
+text-align: center;
 }
-
-@keyframes fall {
-0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
-100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+.page { display: none; animation: fadeIn 0.45s ease; }
+.page.active { display: block; }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
 }
-
-/* Envelope */
-.envelope-container {
-perspective: 1000px;
+h1, h2 {
+font-family: 'DM Serif Display', serif;
+color: var(--gold);
+font-weight: 400;
+margin-bottom: 14px;
+}
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.7rem; }
+p { line-height: 1.65; font-size: 1.02rem; }
+.typewriter { min-height: 96px; margin: 16px 0 24px; font-size: 1.08rem; }
+.polaroids {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+margin: 20px 0 24px;
+}
+.polaroid {
+background: var(--ivory);
+color: #450A0A;
+padding: 8px 8px 22px;
+border-radius: 6px;
+box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+font-size: 0.75rem;
+}
+.polaroid .photo {
+aspect-ratio: 4 / 5;
+background: rgba(153, 27, 27, 0.14);
+border-radius: 3px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 6px;
+}
+.nav {
+display: flex;
+justify-content: space-between;
+gap: 12px;
+margin-top: 22px;
+}
+button {
+font-family: 'Outfit', sans-serif;
+border: none;
+border-radius: 999px;
+padding: 11px 20px;
 cursor: pointer;
+font-weight: 500;
+background: var(--gold);
+color: #450A0A;
+}
+button.secondary {
+background: transparent;
+color: var(--ivory);
+border: 1px solid rgba(255, 251, 235, 0.45);
+}
+.audio-bar {
+position: fixed;
+bottom: 16px;
+left: 50%;
+transform: translateX(-50%);
+background: rgba(69, 10, 10, 0.92);
+border: 1px solid rgba(252, 211, 77, 0.5);
+border-radius: 999px;
+padding: 8px 14px;
+display: flex;
+align-items: center;
+gap: 10px;
+z-index: 20;
+}
+.audio-bar span { font-size: 0.85rem; white-space: nowrap; }
+.popup {
+display: none;
+margin-top: 18px;
+padding: 16px;
+border-radius: 16px;
+background: rgba(252, 211, 77, 0.16);
+border: 1px solid var(--gold);
+}
+.popup.show { display: block; }
+.petal {
+position: fixed;
+top: -24px;
+width: 12px;
+height: 18px;
+background: radial-gradient(circle at 30% 30%, #fda4af, #be123c);
+border-radius: 70% 0 70% 30%;
+pointer-events: none;
+animation: fall linear forwards;
 z-index: 10;
 }
-
-.envelope {
-width: 320px;
-height: 220px;
-background-color: var(--beige);
-position: relative;
-box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-border-radius: 4px;
-transition: transform 0.6s ease;
-}
-
-.envelope-flap-close {
-position: absolute;
-top: 0;
-left: 0;
-width: 0;
-height: 0;
-border-left: 160px solid transparent;
-border-right: 160px solid transparent;
-border-top: 110px solid var(--dark-beige);
-transform-origin: top;
-transition: transform 0.6s ease;
-z-index: 2;
-}
-
-.envelope-flap-open {
-position: absolute;
-top: 0;
-left: 0;
-width: 0;
-height: 0;
-border-left: 160px solid transparent;
-border-right: 160px solid transparent;
-border-bottom: 110px solid var(--dark-beige);
-transform-origin: bottom;
-transform: rotateX(180deg);
-opacity: 0;
-transition: transform 0.6s, opacity 0.3s;
-z-index: 1;
-}
-
-.envelope-container.open .envelope-flap-close {
-transform: rotateX(180deg);
-opacity: 0;
-}
-
-.envelope-container.open .envelope-flap-open {
-transform: rotateX(0deg);
-opacity: 1;
-}
-
-/* Wax Seal */
-.seal {
-width: 50px;
-height: 50px;
-background-color: #9E1B22;
-border: 2px solid var(--gold);
-border-radius: 50%;
-position: absolute;
-top: 75px;
-left: 135px;
-display: flex;
-justify-content: center;
-align-items: center;
-color: var(--gold);
-font-size: 14px;
-font-weight: bold;
-z-index: 3;
-box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-/* Letter Card */
-.letter {
-position: absolute;
-width: 280px;
-height: 380px;
-background-color: #FAF5EB;
-top: 50%;
-left: 50%;
-transform: translate(-50%, -50%) translateY(50px) scale(0.8);
-padding: 25px;
-box-sizing: border-box;
-box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-opacity: 0;
-pointer-events: none;
-transition: transform 0.8s, opacity 0.6s;
-text-align: center;
-border-radius: 4px;
-border: 1px solid var(--dark-beige);
-z-index: 5;
-}
-
-.envelope-container.open ~ .letter {
-transform: translate(-50%, -50%) translateY(-30px) scale(1);
-opacity: 1;
-pointer-events: all;
-}
-
-.letter h2 {
-color: var(--crimson);
-margin-top: 0;
-}
-
-.letter p {
-color: #4A3C31;
-font-size: 15px;
-line-height: 1.6;
-}
-
-/* Audio Player */
-.audio-section {
-margin-top: 20px;
-padding-top: 15px;
-border-top: 1px solid var(--dark-beige);
-}
-
-/* Photos Section */
-.photo-gallery {
-display: flex;
-justify-content: space-around;
-margin-top: 15px;
-}
-
-.photo-slot {
-width: 75px;
-height: 90px;
-background: #EFECE6;
-border: 3px solid white;
-box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-position: relative;
-overflow: hidden;
-cursor: pointer;
-}
-
-.photo-slot label {
-position: absolute;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-display: flex;
-justify-content: center;
-align-items: center;
-font-size: 11px;
-color: #888;
-}
-
-.photo-slot img {
-width: 100%;
-height: 100%;
-object-fit: cover;
+@keyframes fall {
+to { transform: translateY(108vh) rotate(360deg); opacity: 0; }
 }
 </style>
 </head>
 <body>
+<main class="card">
+<section class="page active" id="p1">
+<h1>New Year 2026</h1>
+<p>Four little pages made just for you—tap next to begin.</p>
+<div class="nav">
+<span></span>
+<button type="button" onclick="goPage(2)">Next →</button>
+</div>
+</section>
 
-<!-- Falling Petals -->
-<div id="petals"></div>
+<section class="page" id="p2">
+<h2>A Quiet Note</h2>
+<div class="typewriter" id="typewriter"></div>
+<div class="nav">
+<button type="button" class="secondary" onclick="goPage(1)">← Back</button>
+<button type="button" onclick="goPage(3)">Next →</button>
+</div>
+</section>
 
-<!-- Envelope -->
-<div class="envelope-container" onclick="openEnvelope()">
-<div class="envelope">
-<div class="envelope-flap-close"></div>
-<div class="envelope-flap-open"></div>
-<div class="seal">2027</div>
+<section class="page" id="p3">
+<h2>Our Frames</h2>
+<div class="polaroids">
+<div class="polaroid"><div class="photo">Photo 1</div>Moment I</div>
+<div class="polaroid"><div class="photo">Photo 2</div>Moment II</div>
+<div class="polaroid"><div class="photo">Photo 3</div>Moment III</div>
 </div>
+<div class="nav">
+<button type="button" class="secondary" onclick="goPage(2)">← Back</button>
+<button type="button" onclick="goPage(4)">Next →</button>
 </div>
+</section>
 
-<!-- Letter Content -->
-<div class="letter">
-<h2>My Dearest,</h2>
-<p>
-We went through so much, and still, we made it.
-I want the new year to be the new us—filled with all the love,
-blessings, and deep understanding we share.
-Here's to us, always.
-</p>
+<section class="page" id="p4">
+<h2>For 2026</h2>
+<p>May every mile ahead feel lighter with you beside me.</p>
+<div style="margin-top: 18px;">
+<button type="button" onclick="revealFinale()">Open Surprise</button>
+</div>
+<div class="popup" id="finale-popup">
+<strong>Happy New Year 2026.</strong> Always rooting for us.
+</div>
+<div class="nav">
+<button type="button" class="secondary" onclick="goPage(3)">← Back</button>
+<button type="button" onclick="goPage(1)">Replay</button>
+</div>
+</section>
+</main>
 
-<!-- Audio Player -->
-<div class="audio-section">
-<audio id="bg-audio" controls>
-<source src="audio/tu-hai-to.mp3" type="audio/mpeg">
-Your browser does not support the audio element.
-</audio>
-</div>
-
-<!-- Photo Slots -->
-<div class="photo-gallery">
-<div class="photo-slot" onclick="document.getElementById('file1').click()">
-<label id="label1">+</label>
-<input type="file" id="file1" accept="image/*" style="display:none" onchange="previewPhoto(this, 'label1')">
-</div>
-<div class="photo-slot" onclick="document.getElementById('file2').click()">
-<label id="label2">+</label>
-<input type="file" id="file2" accept="image/*" style="display:none" onchange="previewPhoto(this, 'label2')">
-</div>
-<div class="photo-slot" onclick="document.getElementById('file3').click()">
-<label id="label3">+</label>
-<input type="file" id="file3" accept="image/*" style="display:none" onchange="previewPhoto(this, 'label3')">
-</div>
-</div>
+<div class="audio-bar">
+<span>Tu Hain Toh</span>
+<audio id="bg-audio" src="./song.mp3" preload="auto" loop></audio>
+<button id="audio-btn" type="button">Play</button>
 </div>
 
 <script>
-// Envelope Opening & Audio Trigger
-function openEnvelope() {
-const container = document.querySelector('.envelope-container');
-const audio = document.getElementById('bg-audio');
+const noteText = "Every year brings new noise, and somehow you remain my favorite calm.";
+let typed = false;
 
-if (!container.classList.contains('open')) {
-container.classList.add('open');
-// Play audio automatically when letter opens
-audio.play().catch(e => console.log("Autoplay blocked, use controls"));
-}
-}
-
-// Photo Preview Loader
-function previewPhoto(input, labelId) {
-const file = input.files[0];
-if (file) {
-const reader = new FileReader();
-reader.onload = function(e) {
-const label = document.getElementById(labelId);
-label.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover;">`;
-}
-reader.readAsDataURL(file);
+function goPage(n) {
+document.querySelectorAll('.page').forEach((el, i) => {
+el.classList.toggle('active', i === n - 1);
+});
+if (n === 2 && !typed) {
+typed = true;
+const target = document.getElementById('typewriter');
+let idx = 0;
+const timer = setInterval(() => {
+target.textContent += noteText[idx++];
+if (idx >= noteText.length) clearInterval(timer);
+}, 38);
 }
 }
 
-// Generate Falling Petals
-const petalsContainer = document.getElementById('petals');
-for (let i = 0; i < 20; i++) {
+function revealFinale() {
+document.getElementById('finale-popup').classList.add('show');
+for (let i = 0; i < 24; i++) {
 const petal = document.createElement('div');
-petal.classList.add('petal');
-petal.style.width = Math.random() * 15 + 10 + 'px';
-petal.style.height = Math.random() * 8 + 6 + 'px';
+petal.className = 'petal';
 petal.style.left = Math.random() * 100 + 'vw';
-petal.style.animationDuration = Math.random() * 5 + 5 + 's';
-petal.style.animationDelay = Math.random() * 5 + 's';
-petalsContainer.appendChild(petal);
+petal.style.animationDuration = (3.5 + Math.random() * 3) + 's';
+petal.style.animationDelay = (Math.random() * 0.8) + 's';
+document.body.appendChild(petal);
+setTimeout(() => petal.remove(), 7000);
 }
+}
+
+const audio = document.getElementById('bg-audio');
+const audioBtn = document.getElementById('audio-btn');
+
+async function toggleAudio() {
+try {
+if (audio.paused) {
+await audio.play();
+audioBtn.textContent = 'Pause';
+} else {
+audio.pause();
+audioBtn.textContent = 'Play';
+}
+} catch {
+audioBtn.textContent = 'Add song.mp3';
+}
+}
+
+audioBtn.addEventListener('click', toggleAudio);
+window.addEventListener('pointerdown', (e) => {
+if (e.target !== audioBtn && audio.paused) {
+audio.play().then(() => { audioBtn.textContent = 'Pause'; }).catch(() => {});
+}
+}, { once: true });
 </script>
 </body>
 </html>
