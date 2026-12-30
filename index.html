@@ -479,7 +479,7 @@ display: inline-block;
 <button type="button" class="play-btn" id="playBtn" aria-label="Play or pause song">▶</button>
 <div class="track-info">
 <div class="track-title" id="trackTitle">Tu Hai To Dil Dhadakta Hai</div>
-<div class="track-status" id="trackStatus">Tap Play or anywhere to start melody</div>
+<div class="track-status" id="trackStatus">Tap Play to start music</div>
 </div>
 <div class="eq" aria-hidden="true">
 <span></span><span></span><span></span>
@@ -537,7 +537,7 @@ how strong our hearts are when they beat on the same side. If I had to walk thro
 <div class="polaroid-grid">
 <div class="polaroid">
 <div class="photo-slot" id="photoSlot1">
-<img id="photoImg1" src="photo1.jpg" alt="Memory 1" />
+<img id="photoImg1" src="photo1.jpg" alt="Memory 1" onerror="this.onerror=null;this.src='photo1.jpeg';" />
 </div>
 <input type="text" class="caption-input" value="An unexpected meet" aria-label="Caption 1" />
 <div class="polaroid-tag">2026 Memory</div>
@@ -545,7 +545,7 @@ how strong our hearts are when they beat on the same side. If I had to walk thro
 
 <div class="polaroid">
 <div class="photo-slot" id="photoSlot2">
-<img id="photoImg2" src="photo2.jpg" alt="Memory 2" />
+<img id="photoImg2" src="photo2.jpg" alt="Memory 2" onerror="this.onerror=null;this.src='photo2.jpeg';" />
 </div>
 <input type="text" class="caption-input" value="My favorite smile" aria-label="Caption 2" />
 <div class="polaroid-tag">2026 Memory</div>
@@ -553,7 +553,7 @@ how strong our hearts are when they beat on the same side. If I had to walk thro
 
 <div class="polaroid">
 <div class="photo-slot" id="photoSlot3">
-<img id="photoImg3" src="photo3.jpg" alt="Memory 3" />
+<img id="photoImg3" src="photo3.jpg" alt="Memory 3" onerror="this.onerror=null;this.src='photo3.jpeg';" />
 </div>
 <input type="text" class="caption-input" value="Forever us" aria-label="Caption 3" />
 <div class="polaroid-tag">2026 Memory</div>
@@ -775,7 +775,7 @@ startFilePlayback().catch(() => updateAudioUI(false, 'Loaded - tap Play to start
 
 bgAudio.addEventListener('error', () => {
 if (mode === 'file' && !currentObjectUrl) {
-updateAudioUI(false, 'song.mp3 not found - melody ready');
+updateAudioUI(false, 'Tap Play to start music');
 }
 });
 
